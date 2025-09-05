@@ -12,11 +12,12 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
-    Button btnRegistrar, btnListar;
+    Button btnRegistrar, btnListar, btnBuscar;
 
     private void loadUI() {
         btnRegistrar = findViewById(R.id.btnRegistrar);
         btnListar = findViewById(R.id.btnListar);
+        btnBuscar = findViewById(R.id.btnBuscar); // 👈 Nuevo botón
     }
 
     @Override
@@ -39,6 +40,11 @@ public class MainActivity extends AppCompatActivity {
 
         btnListar.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, Listar.class);
+            startActivity(intent);
+        });
+
+        btnBuscar.setOnClickListener(v -> {  // 👈 Nuevo listener
+            Intent intent = new Intent(MainActivity.this, Buscar.class);
             startActivity(intent);
         });
     }
